@@ -6,8 +6,8 @@ export default function Home() {
   return (
     <div>
       Hello World
-      <ModeToggle/>
-      <UserButton/>
+      <ModeToggle />
+      <UserButton />
     </div>
   );
 }
