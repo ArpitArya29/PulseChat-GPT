@@ -9,7 +9,7 @@ const globalForPrisma = globalThis as unknown as {
 function createPrismaClient() {
     const dbURL = process.env.DATABASE_URL;
 
-    if(!dbURL) {
+    if (!dbURL) {
         throw new Error("Database Url is not set");
     }
 
@@ -23,6 +23,6 @@ function createPrismaClient() {
 
 export const prisma = globalForPrisma.prisma ?? createPrismaClient();
 
-if(process.env.NODE_ENV !== "production") {
+if (process.env.NODE_ENV !== "production") {
     globalForPrisma.prisma = prisma;
 }
