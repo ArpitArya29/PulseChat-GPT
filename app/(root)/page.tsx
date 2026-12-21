@@ -1,13 +1,14 @@
-import { ModeToggle } from "@/components/ui/mode-toggle";
-import { UserButton } from "@clerk/nextjs";
-import Image from "next/image";
+import { startNewChat } from '@/features/home/actions/start-new-chat'
+import { redirect } from 'next/navigation';
+import React from 'react'
 
-export default function Home() {
-  return (
-    <div>
-      Hello World
-      <ModeToggle />
-      <UserButton />
-    </div>
-  );
+const page = async () => {
+
+  // Whenever the user gets in to the application, simply create a conversation and redirects the user in that conversation page
+
+  const conversationid = await startNewChat();
+
+  redirect(`/c/${conversationid}`);
 }
+
+export default page
