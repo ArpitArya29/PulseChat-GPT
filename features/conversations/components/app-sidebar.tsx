@@ -76,7 +76,7 @@ export function AppSidebar() {
 
             <SidebarContent>
                 <SidebarGroup>
-                    <SidebarGroupLabel>Chats</SidebarGroupLabel>
+                    <SidebarGroupLabel className="text-md font-bold">Your Chats</SidebarGroupLabel>
                     <SidebarGroupContent>
                         <SidebarMenu>
                             <ChatList

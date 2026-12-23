@@ -1,3 +1,7 @@
+import { loadChatMessages } from '@/features/ai/actions/chat-store';
+import { getConversation } from '@/features/conversations/actions/conversation-actions';
+import ConversationView from '@/features/conversations/components/conversation-view';
+import { notFound } from 'next/navigation';
 import React from 'react'
 
 type ConversationPageProps = {
@@ -8,8 +12,20 @@ const page = async ({ params }: ConversationPageProps) => {
 
     const { id } = await params;
 
+    try {
+        await getConversation(id);
+    } catch (error) {
+        notFound()
+    }
+
+    const initialMessages = await loadChatMessages(id);
+
     return (
-        <div>Routed page with id: {id}</div>
+        <ConversationView
+            key={id}
+            conversationId={id}
+            initialMessages={initialMessages}
+        />
     )
 }
 
